@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Colorfly Studio — Generador de paletas de colores para equipos de branding" />
+  <title>Colorfly Studio — Generador de Paletas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">◈</span>
+        <span class="brand-name">Colorfly<em>Studio</em></span>
+      </div>
+      <p class="brand-tagline">Palette Generator MVP</p>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main id="main-content">
+
+    <!-- Controls bar -->
+    <section class="controls-section" aria-label="Controles de paleta">
+      <div class="controls-inner">
+
+        <!-- Palette size -->
+        <fieldset class="control-group" id="size-fieldset">
+          <legend class="control-label">Tamaño</legend>
+          <div class="seg-control" role="group" aria-labelledby="size-fieldset">
+            <button class="seg-btn active" data-size="6" aria-pressed="true">6</button>
+            <button class="seg-btn" data-size="8" aria-pressed="false">8</button>
+            <button class="seg-btn" data-size="9" aria-pressed="false">9</button>
+          </div>
+        </fieldset>
+
+        <!-- Color format -->
+        <div class="control-group">
+          <label class="control-label" for="fmt-select">Formato</label>
+          <select id="fmt-select" aria-label="Formato de color para mostrar">
+            <option value="hex">HEX</option>
+            <option value="hsl">HSL</option>
+            <option value="rgba">RGBA</option>
+          </select>
+        </div>
+
+        <!-- Saved palettes counter -->
+        <div class="control-group control-group--info" aria-live="polite">
+          <span class="control-label">Guardadas</span>
+          <span class="saved-count" id="saved-count" aria-label="Paletas guardadas">0</span>
+        </div>
+
+        <!-- CTA buttons -->
+        <div class="controls-actions">
+          <button class="btn btn--secondary" id="save-btn" aria-label="Guardar paleta actual en historial">
+            <span aria-hidden="true">↓</span> Guardar
+          </button>
+          <button class="btn btn--primary" id="gen-btn" aria-label="Generar nueva paleta de colores aleatoria">
+            <span aria-hidden="true">⟳</span> Generar paleta
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Palette grid -->
+    <section class="palette-section" aria-label="Paleta generada">
+      <div class="palette-grid" id="palette-grid" aria-live="polite" aria-atomic="false">
+        <!-- Swatches injected by JS -->
+      </div>
+    </section>
+
+    <!-- Saved palettes -->
+    <section class="history-section" aria-label="Historial de paletas guardadas" id="history-section">
+      <header class="history-header">
+        <h2 class="history-title">Historial</h2>
+        <button class="btn btn--ghost" id="clear-history-btn" aria-label="Borrar todo el historial de paletas guardadas">Limpiar todo</button>
+      </header>
+      <div class="history-list" id="history-list" aria-live="polite">
+        <p class="history-empty" id="history-empty">Aún no has guardado ninguna paleta.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo">
+    <p>Colorfly Studio &copy; 2025 &mdash; MVP desarrollado con HTML, CSS &amp; JavaScript vanilla</p>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="assertive" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
